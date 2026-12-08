@@ -1,0 +1,856 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Thomas Robertson's portfolio covering software QA, debugging, AI applications, development, gaming and video production.">
+    <title>Thomas Robertson | Technology Portfolio</title>
+
+    <style>
+        :root {
+            --background: #0b1120;
+            --surface: #121c2e;
+            --surface-light: #19263a;
+            --text: #edf3f8;
+            --muted: #a5b3c5;
+            --accent: #39c6b2;
+            --border: #26364b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(11, 17, 32, 0.95);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            list-style: none;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            padding: 105px 0 90px;
+            background:
+                radial-gradient(ellipse at 85% 20%, rgba(57,198,178,0.13), transparent 45%),
+                var(--background);
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: clamp(2.6rem, 6vw, 4.6rem);
+            line-height: 1.12;
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            max-width: 680px;
+            color: var(--muted);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            border: 1px solid var(--accent);
+            transition: 0.2s;
+        }
+
+        .button.primary {
+            background: var(--accent);
+            color: #07151a;
+        }
+
+        .button.secondary {
+            color: var(--accent);
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            text-decoration: none;
+            opacity: 0.9;
+        }
+
+        section {
+            padding: 75px 0;
+            scroll-margin-top: 75px;
+        }
+
+        section:nth-of-type(even) {
+            background: rgba(255,255,255,0.015);
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            max-width: 700px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        .info-panel,
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .info-panel {
+            padding: 24px;
+        }
+
+        .info-panel h3 {
+            margin-bottom: 15px;
+        }
+
+        .info-panel ul {
+            list-style: none;
+        }
+
+        .info-panel li {
+            color: var(--muted);
+            padding: 7px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .info-panel li:last-child {
+            border-bottom: none;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .card-label {
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .card-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: auto;
+            padding-top: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 20px;
+        }
+
+        .tag {
+            padding: 5px 11px;
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .experience {
+            border-left: 2px solid var(--accent);
+            padding: 0 0 25px 25px;
+            margin-left: 8px;
+        }
+
+        .experience h3 {
+            margin-bottom: 5px;
+        }
+
+        .experience .date {
+            color: var(--accent);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .experience p {
+            color: var(--muted);
+        }
+
+        .contact-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 35px;
+        }
+
+        .contact-panel p {
+            color: var(--muted);
+            margin: 12px 0 22px;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                padding: 15px 0;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 12px;
+                font-size: 0.82rem;
+            }
+
+            .hero {
+                padding: 75px 0;
+            }
+
+            .about-grid,
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 55px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="container">
+        <a href="#home" class="logo">THOMAS<span>.</span>ROBERTSON</a>
+
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#qa">QA</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#gaming">Gaming & Video</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="eyebrow">Technology • Software • Gaming</div>
+
+            <h1>Thomas Robertson<br>
+                <span>Technology Portfolio</span>
+            </h1>
+
+            <p>
+                Computing graduate with a passion for technology, software
+                quality, debugging, AI applications and gaming. I enjoy
+                building applications, investigating problems and exploring
+                how technology can improve the way people work and play.
+            </p>
+
+            <div class="buttons">
+                <a href="#projects" class="button primary">Explore my projects</a>
+                <a href="https://linkedin.com/in/thomas-robertson-400489187"
+                   target="_blank" rel="noopener noreferrer"
+                   class="button secondary">LinkedIn profile</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="section-heading">
+                <div class="eyebrow">Introduction</div>
+                <h2>About Me</h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        I am a Computing graduate from Canterbury Christ
+                        Church University, where I achieved a 2:1 BSc
+                        (Hons) degree.
+                    </p>
+
+                    <p>
+                        My interests cover several areas of technology,
+                        particularly software testing, troubleshooting,
+                        application development and AI integration. I enjoy
+                        understanding how applications work, identifying
+                        problems and finding practical ways to improve them.
+                    </p>
+
+                    <p>
+                        Outside of development, I have a strong interest
+                        in video games, films and digital media. I also
+                        record and edit gameplay videos for my YouTube
+                        channel.
+                    </p>
+
+                    <p>
+                        I am interested in opportunities where I can
+                        contribute to a technology team, develop my skills
+                        and work on products that people actually use.
+                    </p>
+                </div>
+
+                <div class="info-panel">
+                    <h3>At a Glance</h3>
+                    <ul>
+                        <li>BSc (Hons) Computing — 2:1</li>
+                        <li>Canterbury Christ Church University</li>
+                        <li>JavaScript and web development</li>
+                        <li>Software QA and debugging</li>
+                        <li>AI application development</li>
+                        <li>Gameplay recording and editing</li>
+                        <li>Based in Ashford, Kent</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <div class="section-heading">
+                <div class="eyebrow">Technical background</div>
+                <h2>Skills & Interests</h2>
+                <p>
+                    A combination of development, testing, troubleshooting
+                    and creative technology experience.
+                </p>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-label">01 / Quality</div>
+                    <h3>Software Testing & QA</h3>
+                    <p>
+                        Manual testing, exploratory testing, functional
+                        testing, usability checks, defect investigation,
+                        regression testing and test evidence.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-label">02 / Development</div>
+                    <h3>Software & Web Development</h3>
+                    <p>
+                        Building web applications using JavaScript,
+                        Node.js, Express, HTML, CSS and MongoDB.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-label">03 / Artificial Intelligence</div>
+                    <h3>AI Applications & Integration</h3>
+                    <p>
+                        Integrating AI models into applications, working
+                        with API requests, structured outputs, prompt
+                        design and application-level AI testing.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-label">04 / Creative Technology</div>
+                    <h3>Gaming & Video Production</h3>
+                    <p>
+                        Gameplay capture, OBS Studio, Elgato capture
+                        hardware, CapCut editing and gaming content.
+                    </p>
+                </div>
+            </div>
+
+            <div class="tag-list">
+                <span class="tag">JavaScript</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">Express</span>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">GitHub</span>
+                <span class="tag">Jira</span>
+                <span class="tag">REST APIs</span>
+                <span class="tag">Claude API</span>
+                <span class="tag">Heroku</span>
+                <span class="tag">OBS Studio</span>
+                <span class="tag">CapCut</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="qa">
+        <div class="container">
+            <div class="section-heading">
+                <div class="eyebrow">Quality assurance</div>
+                <h2>Software Testing & Debugging</h2>
+                <p>
+                    Practical testing experience across websites and
+                    applications, with an emphasis on finding issues,
+                    documenting evidence and improving user experience.
+                </p>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-label">Client project</div>
+                    <h3>Lunar Marine</h3>
+                    <p>
+                        Completed a website audit, investigating usability,
+                        functionality and potential issues. Produced
+                        findings and supporting evidence.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-label">Freelance QA</div>
+                    <h3>Website Testing via Fiverr</h3>
+                    <p>
+                        Undertook website testing work, including
+                        documenting issues, providing screenshots and
+                        communicating findings through Jira.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-label">Website audit</div>
+                    <h3>Estate Agency Website</h3>
+                    <p>
+                        Reviewed website functionality, navigation,
+                        forms and user experience, documenting
+                        potential improvements.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-label">Website audit</div>
+                    <h3>Legal Services Website</h3>
+                    <p>
+                        Investigated website usability, navigation,
+                        links and functionality, recording findings
+                        and potential defects.
+                    </p>
+                </div>
+            </div>
+
+            <div class="tag-list">
+                <span class="tag">Manual Testing</span>
+                <span class="tag">Exploratory Testing</span>
+                <span class="tag">Functional Testing</span>
+                <span class="tag">Usability Testing</span>
+                <span class="tag">Defect Reporting</span>
+                <span class="tag">Jira</span>
+                <span class="tag">Regression Testing</span>
+                <span class="tag">Debugging</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <div class="section-heading">
+                <div class="eyebrow">Things I've built</div>
+                <h2>Development Projects</h2>
+                <p>
+                    Personal and experimental projects combining
+                    application development, databases, AI integration
+                    and practical problem-solving.
+                </p>
+            </div>
+
+            <div class="card-grid">
+
+                <div class="card">
+                    <div class="card-label">AI Application</div>
+                    <h3>Off Book</h3>
+                    <p>
+                        An AI-assisted procurement negotiation training
+                        application. Users can practise negotiation
+                        scenarios and receive AI-generated feedback.
+                    </p>
+                    <div class="tag-list">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">MongoDB</span>
+                        <span class="tag">Claude AI</span>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://off-book-0067ce80262f.herokuapp.com/"
+                           target="_blank" rel="noopener noreferrer">Live application ↗</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-label">AI Simulation</div>
+                    <h3>Commercial Resilience Simulator</h3>
+                    <p>
+                        An AI-powered supply chain crisis simulation.
+                        Users respond to changing commercial situations
+                        and receive feedback on their decisions.
+                    </p>
+                    <div class="tag-list">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">MongoDB</span>
+                        <span class="tag">Claude AI</span>
+                        <span class="tag">Heroku</span>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://github.com/Tommo1999/Commercial-Resilience-Simulator-"
+                           target="_blank" rel="noopener noreferrer">GitHub project ↗</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-label">Web Application</div>
+                    <h3>SupplierDB</h3>
+                    <p>
+                        A supplier database application built to
+                        organise and manage supplier information,
+                        using a web interface and database backend.
+                    </p>
+                    <div class="tag-list">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">MongoDB</span>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://supplydb.info"
+                           target="_blank" rel="noopener noreferrer">Visit website ↗</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-label">Fitness Application</div>
+                    <h3>RepDog / FitTrack</h3>
+                    <p>
+                        A fitness tracking application with user
+                        accounts and workout management functionality.
+                    </p>
+                    <div class="tag-list">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Express</span>
+                        <span class="tag">MongoDB</span>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://repdog.fit"
+                           target="_blank" rel="noopener noreferrer">Visit website ↗</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-label">Progressive Web App</div>
+                    <h3>Move First</h3>
+                    <p>
+                        A progressive web application built around
+                        encouraging users to take action before
+                        getting distracted by scrolling.
+                    </p>
+                    <div class="tag-list">
+                        <span class="tag">PWA</span>
+                        <span class="tag">Web Development</span>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://move-first.base44.app/"
+                           target="_blank" rel="noopener noreferrer">Open application ↗</a>
+                        <a href="https://move-first.carrd.co/"
+                           target="_blank" rel="noopener noreferrer">Landing page ↗</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-label">Practice Application</div>
+                    <h3>Put-Away Practice</h3>
+                    <p>
+                        A practice application designed to help users
+                        learn and rehearse stock put-away processes
+                        through an interactive interface.
+                    </p>
+                    <div class="tag-list">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                    </div>
+                    <div class="card-links">
+                        <a href="https://tommo1999.github.io/Put-Away-App/"
+                           target="_blank" rel="noopener noreferrer">Try application ↗</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="gaming">
+        <div class="container">
+            <div class="section-heading">
+                <div class="eyebrow">Beyond development</div>
+                <h2>Gaming & Video Production</h2>
+                <p>
+                    Gaming is a major personal interest and one of the
+                    reasons I enjoy exploring technology, software
+                    functionality and digital media.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Tommo's Retro Game Room</h3>
+
+                    <p>
+                        I run a YouTube channel focused on video games
+                        and gaming content. I enjoy recording gameplay,
+                        setting up capture equipment and editing videos
+                        for online publishing.
+                    </p>
+
+                    <p>
+                        My recording setup includes a Nintendo Switch,
+                        Elgato HD60 S capture card and OBS Studio.
+                        I also use CapCut for video editing.
+                    </p>
+
+                    <p>
+                        This interest has developed my familiarity with
+                        recording workflows, capture software, audio
+                        troubleshooting and preparing digital content.
+                    </p>
+                </div>
+
+                <div class="info-panel">
+                    <h3>Equipment & Software</h3>
+                    <ul>
+                        <li>Nintendo Switch</li>
+                        <li>Elgato HD60 S</li>
+                        <li>OBS Studio</li>
+                        <li>CapCut</li>
+                        <li>Gameplay recording</li>
+                        <li>Video editing and publishing</li>
+                        <li>Audio and capture troubleshooting</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="margin-top: 25px;">
+                <a href="https://github.com/Tommo1999"
+                   target="_blank" rel="noopener noreferrer"
+                   class="button secondary">View my GitHub ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <div class="section-heading">
+                <div class="eyebrow">Background</div>
+                <h2>Education & Experience</h2>
+            </div>
+
+            <div class="experience">
+                <h3>BSc (Hons) Computing — 2:1</h3>
+                <div class="date">Canterbury Christ Church University | 2021–2024</div>
+                <p>
+                    Studied computing, software development, databases,
+                    cybersecurity, networking, human-computer interaction
+                    and IT service management. Dissertation explored
+                    video game usage in dementia therapy through insights
+                    from dementia specialists.
+                </p>
+            </div>
+
+            <div class="experience">
+                <h3>Retail Assistant — Screwfix</h3>
+                <div class="date">2026–Present</div>
+                <p>
+                    Retail operations, stock put-away, shop floor
+                    replenishment and picking customer orders.
+                </p>
+            </div>
+
+            <div class="experience">
+                <h3>Lobby Team Member — McDonald's</h3>
+                <div class="date">Previous experience</div>
+                <p>
+                    Seven years of customer-facing experience,
+                    maintaining standards, supporting daily operations
+                    and working as part of a team.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="contact-panel">
+                <div class="eyebrow">Get in touch</div>
+                <h2>Let's Connect</h2>
+                <p>
+                    I'm interested in opportunities across software
+                    testing, game QA, application support, software
+                    development, AI integration and digital media.
+                </p>
+
+                <div class="buttons">
+                    <a href="https://linkedin.com/in/thomas-robertson-400489187"
+                       target="_blank" rel="noopener noreferrer"
+                       class="button primary">LinkedIn profile</a>
+
+                    <a href="https://github.com/Tommo1999"
+                       target="_blank" rel="noopener noreferrer"
+                       class="button secondary">GitHub profile</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        © <span id="year"></span> Thomas Robertson | Technology Portfolio
+    </div>
+</footer>
+
+<script>
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>
